@@ -14,23 +14,24 @@ class WeatherApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => GetWeatherCubit(),
-      child:   Builder(
-        builder: (context)=>BlocBuilder<GetWeatherCubit,WeatherState>(
-          builder:(context,state){
-            return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              appBarTheme:  AppBarTheme(
-                backgroundColor: getThemeColor(
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: BlocProvider(
+        create: (context) => GetWeatherCubit(),
+        child: Builder(
+          builder: (context) => BlocBuilder<GetWeatherCubit, WeatherState>(
+            builder: (context, state) {
+              return Scaffold(
+                appBar: AppBar(
+                  backgroundColor: getThemeColor(
                     BlocProvider.of<GetWeatherCubit>(context)
-                        .weatherModel?.weatherCondition
+                        .weatherModel?.weatherCondition,
+                  ),
                 ),
-              ),
-            ),
-            home: const HomeView(),
-          );}
+                body: const HomeView(),
+              );
+            },
+          ),
         ),
       ),
     );
